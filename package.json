@@ -1,0 +1,30 @@
+{
+  "name": "maltego-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for Maltego graphs, entities, local/TDS transforms, and MTGX archives",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Steph-ux/maltego-mcp.git"
+  },
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "maltego-mcp": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc && node -e \"require('node:fs').chmodSync('dist/index.js', 0o755)\"",
+    "start": "node dist/index.js",
+    "start:http": "node dist/index.js --http",
+    "test": "npm run build && node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.0",
+    "dotenv": "^16.6.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}
